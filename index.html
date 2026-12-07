@@ -3,133 +3,234 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Prompt Lord · The AI Ad Prompt Pack</title>
-<meta name="description" content="Paste our prompts into Claude. Get the same claymation, animated and realistic AI ads you see on @thepromptlord.ai. $29 one-time.">
-<meta property="og:title" content="Prompt Lord · The AI Ad Prompt Pack">
+<title>Prompt Lord · AI ad prompts for e-com brands</title>
+<meta name="description" content="Paste our prompts into Claude. Get the same AI ads you see on @thepromptlord.ai: claymation, animated, UGC, product shots and motion graphics.">
+<meta property="og:title" content="Prompt Lord · AI ad prompts for e-com brands">
 <meta property="og:description" content="Claymation, animated and realistic AI ads. No film crew. No animator. No agency.">
 <meta property="og:image" content="v/PL2-h1-v2.jpg">
 <link rel="icon" href="v/avatar.png">
 <style>
-:root{--ink:#111;--mute:#6b6b6b;--line:#e8e8e8;--bg:#fff;--soft:#f6f5f3;--accent:#d9622b;--accent-soft:#fdeee6;--r:18px}
+:root{--ink:#0e0e10;--mute:#6d6d72;--line:#ececee;--soft:#f7f6f4;--accent:#e2622a;--accent2:#ff8a4c;--fb:#1877f2;--fbsoft:#e7f0fe;--green:#31a24c;--r:20px}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;line-height:1.5}
+html{scroll-behavior:smooth}
+body{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;line-height:1.5;overflow-x:hidden}
 a{color:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-header{display:flex;justify-content:center;align-items:center;gap:10px;padding:22px 0 6px;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* offer bar */
+.bar{background:var(--ink);color:#fff;font-size:14px;text-align:center;padding:11px 16px;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
+.bar b{color:var(--accent2)}
+.slots{display:inline-flex;gap:5px;margin-left:4px}
+.slots i{width:9px;height:9px;border-radius:50%;background:var(--accent2);box-shadow:0 0 0 0 rgba(255,138,76,.7);animation:ping 1.8s infinite}
+.slots i.taken{background:#4a4a50;animation:none}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,138,76,.6)}70%{box-shadow:0 0 0 8px rgba(255,138,76,0)}100%{box-shadow:0 0 0 0 rgba(255,138,76,0)}}
+
+header{display:flex;justify-content:center;align-items:center;gap:10px;padding:26px 0 0;font-weight:800;font-size:19px;letter-spacing:-.02em}
 header img{width:34px;height:34px;border-radius:50%;object-fit:cover}
-.hero{text-align:center;padding:34px 0 10px}
-.pill{display:inline-block;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:8px 14px;border-radius:999px}
-h1{font-size:clamp(36px,6.2vw,68px);line-height:1.02;letter-spacing:-.045em;font-weight:800;margin:22px auto 18px;max-width:900px}
-h1 em{font-style:normal;color:var(--accent)}
-.sub{color:var(--mute);font-size:clamp(17px,2vw,20px);max-width:620px;margin:0 auto}
-.cta{display:inline-block;margin-top:30px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:19px;padding:18px 0;width:min(380px,100%);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18);transition:transform .2s ease}
-.cta:hover{transform:translateY(-2px)}
+
+/* hero */
+.hero{text-align:center;padding:34px 0 0;position:relative}
+.hero:before{content:"";position:absolute;left:50%;top:-40px;width:900px;height:520px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,138,76,.18),rgba(255,138,76,0));z-index:-1}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:15px;color:var(--mute);font-weight:600}
+.faces{display:flex}
+.faces img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:2px solid #fff;margin-left:-8px}
+.faces img:first-child{margin-left:0}
+h1{font-weight:800;letter-spacing:-.045em;line-height:1.02;margin:22px auto 20px}
+h1 span{display:block}
+h1 .l1{font-size:clamp(34px,5.6vw,68px)}
+h1 .l2{font-size:clamp(24px,3.3vw,42px);color:#2a2a2e;margin-top:8px}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mute);font-size:clamp(17px,2vw,20px);max-width:600px;margin:0 auto}
+.sub span{display:block}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:30px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:18px 34px;min-width:300px;border-radius:14px;box-shadow:0 12px 30px rgba(14,14,16,.22);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(14,14,16,.28)}
+.cta .arr{transition:transform .25s}
+.cta:hover .arr{transform:translateX(4px)}
+.cta.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:none}
 .fine{color:var(--mute);font-size:14px;margin-top:12px}
-.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px}
-.chip{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px}
-.chip.hot{background:var(--accent-soft);border-color:#f6cfbb;color:var(--accent)}
-.strip{display:flex;gap:14px;overflow-x:auto;padding:36px 20px 10px;scroll-snap-type:x mandatory;scrollbar-width:none}
-.strip::-webkit-scrollbar{display:none}
-.card{flex:0 0 auto;width:210px;aspect-ratio:9/16;border-radius:var(--r);overflow:hidden;background:#000;scroll-snap-align:center;position:relative}
+
+/* style grid */
+.styles{display:grid;grid-template-columns:repeat(8,1fr);gap:12px;margin:46px auto 0;max-width:1400px;padding:0 20px}
+.card{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#111;opacity:0;transform:translateY(24px);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
+.card:nth-child(even){margin-top:34px}
 .card video{width:100%;height:100%;object-fit:cover;display:block}
-.tag{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.92);font-size:12px;font-weight:700;padding:5px 9px;border-radius:999px}
-section{padding:70px 0 10px}
-h2{font-size:clamp(28px,4vw,44px);letter-spacing:-.035em;line-height:1.08;font-weight:800;text-align:center;margin-bottom:12px}
-.lead{text-align:center;color:var(--mute);font-size:18px;max-width:620px;margin:0 auto 34px}
-.vs{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:640px;margin:0 auto}
-.vs figure{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--soft)}
+.card .tag{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px}
+@keyframes rise{to{opacity:1;transform:none}}
+.styles .card:nth-child(1){animation-delay:.05s}.styles .card:nth-child(2){animation-delay:.12s}.styles .card:nth-child(3){animation-delay:.19s}.styles .card:nth-child(4){animation-delay:.26s}.styles .card:nth-child(5){animation-delay:.33s}.styles .card:nth-child(6){animation-delay:.40s}.styles .card:nth-child(7){animation-delay:.47s}.styles .card:nth-child(8){animation-delay:.54s}
+.caption{text-align:center;color:var(--mute);font-size:14px;margin-top:18px}
+
+section{padding:96px 0 0}
+.kicker{display:block;text-align:center;color:var(--accent);font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+h2{font-size:clamp(30px,4.2vw,48px);letter-spacing:-.04em;line-height:1.05;font-weight:800;text-align:center;margin-bottom:14px}
+.lead{text-align:center;color:var(--mute);font-size:18px;max-width:620px;margin:0 auto 38px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* before after */
+.vs{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:680px;margin:0 auto}
+.vs figure{border-radius:var(--r);overflow:hidden;background:var(--soft);border:1px solid var(--line)}
 .vs video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#000}
-.vs figcaption{padding:14px 16px;font-size:14px;color:var(--mute)}
-.vs figcaption b{display:block;color:var(--ink);font-size:16px;margin-bottom:2px}
-.vs .good{border-color:#f6cfbb;background:var(--accent-soft)}
-.stats{max-width:760px;margin:0 auto;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.stats .top{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
-.stats .top b{color:var(--ink)}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2fb34a;margin-right:6px}
-.stats .grid{display:grid;grid-template-columns:repeat(4,1fr)}
-.stats .grid div{padding:20px 18px;border-right:1px solid var(--line)}
-.stats .grid div:last-child{border-right:0}
-.stats small{display:block;color:var(--mute);font-size:13px}
-.stats strong{font-size:clamp(20px,3vw,30px);letter-spacing:-.03em}
-.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.reels figure{border-radius:var(--r);overflow:hidden;background:#000;position:relative}
+.vs .bad video{filter:saturate(.7)}
+.vs figcaption{padding:14px 16px 16px;font-size:14px;color:var(--mute)}
+.vs figcaption b{display:block;color:var(--ink);font-size:16px}
+.vs .good{border:2px solid var(--accent);box-shadow:0 20px 60px rgba(226,98,42,.18)}
+.vs .badge{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.15);z-index:2}
+
+/* ads manager */
+.am{max-width:980px;margin:0 auto;border:1px solid #dadde1;border-radius:10px;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;box-shadow:0 24px 70px rgba(24,119,242,.10);background:#fff}
+.am-top{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid #dadde1;font-size:13px;color:#1c2b33}
+.am-top .logo{width:22px;height:22px;border-radius:6px;background:var(--fb);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+.am-top .tabs{display:flex;gap:4px;margin-left:8px}
+.am-top .tabs span{padding:6px 12px;border-radius:6px;color:#606770}
+.am-top .tabs span.on{background:var(--fbsoft);color:var(--fb);font-weight:600}
+.am-top .date{margin-left:auto;border:1px solid #dadde1;border-radius:6px;padding:5px 10px;color:#606770}
+.am-scroll{overflow-x:auto}
+.am table{border-collapse:collapse;width:100%;min-width:900px;font-size:13px}
+.am th{background:#f5f6f7;color:#1c2b33;font-weight:600;text-align:right;padding:10px 12px;border-bottom:1px solid #dadde1;border-right:1px solid #ebedf0;white-space:nowrap}
+.am th:first-child,.am td:first-child{text-align:left}
+.am th .sort{display:inline-block;margin-left:6px;color:#8a8d91;font-size:10px;line-height:1;vertical-align:middle}
+.am th.sorted{color:var(--fb)}
+.am td{padding:14px 12px;text-align:right;border-bottom:1px solid #ebedf0;border-right:1px solid #ebedf0;color:#1c2b33;white-space:nowrap}
+.am td small{display:block;color:#8a8d91;font-size:11px;margin-top:2px}
+.am td.hl{background:#f2f8ff;color:var(--fb);font-weight:700}
+.adname{display:flex;align-items:center;gap:10px}
+.toggle{width:30px;height:17px;border-radius:999px;background:var(--fb);position:relative;flex:none}
+.toggle:after{content:"";position:absolute;right:2px;top:2px;width:13px;height:13px;border-radius:50%;background:#fff}
+.thumb{width:30px;height:40px;border-radius:4px;object-fit:cover}
+.live{display:inline-flex;align-items:center;gap:6px;color:#1c2b33}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--green);animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(49,162,76,.6)}50%{opacity:.35;box-shadow:0 0 0 6px rgba(49,162,76,0)}}
+.profit{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:980px;margin:18px auto 0}
+.profit div{border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.profit small{color:var(--mute);font-size:13px;display:block}
+.profit strong{font-size:clamp(24px,3vw,34px);letter-spacing:-.03em}
+.profit .win{background:#effaf1;border-color:#c9ecd0}
+.profit .win strong{color:#1e8a3a}
+
+/* reels */
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.reels figure{border-radius:var(--r);overflow:hidden;background:#000}
 .reels video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block}
-.inside{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.item{border:1px solid var(--line);border-radius:var(--r);padding:22px}
-.item .n{color:var(--accent);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
-.item h3{font-size:20px;letter-spacing:-.02em;margin:6px 0 6px}
-.item p{color:var(--mute);font-size:15px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:s}
-.step{background:var(--soft);border-radius:var(--r);padding:24px}
-.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;margin-bottom:14px}
-.step h3{font-size:18px;margin-bottom:4px}
-.step p{color:var(--mute);font-size:15px}
-.buy{max-width:520px;margin:0 auto;border:1px solid var(--line);border-radius:22px;padding:30px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.06)}
-.buy .price{font-size:56px;font-weight:800;letter-spacing:-.04em}
-.buy ul{list-style:none;text-align:left;margin:18px 0 6px}
-.buy li{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+
+/* inside */
+.inside{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.item{border:1px solid var(--line);border-radius:var(--r);padding:22px;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s;background:#fff}
+.item:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(0,0,0,.07);border-color:#f3c8b2}
+.item .n{display:inline-block;background:var(--soft);font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:8px;color:var(--accent)}
+.item h3{font-size:19px;letter-spacing:-.02em;margin:12px 0 6px;line-height:1.2}
+.item p{color:var(--mute);font-size:14.5px}
+
+/* compare / price */
+.price-wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:900px;margin:0 auto;align-items:stretch}
+.old,.buy{border-radius:24px;padding:30px}
+.old{background:var(--soft)}
+.old h3,.buy h3{font-size:20px;letter-spacing:-.02em;margin-bottom:14px}
+.old li,.buy li{list-style:none;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+.old li:before{content:"✕";color:#b0b0b5;font-weight:800;margin-right:10px}
+.buy{border:2px solid var(--ink);position:relative;box-shadow:0 30px 80px rgba(0,0,0,.10)}
 .buy li:before{content:"✓";color:var(--accent);font-weight:800;margin-right:10px}
+.buy .price{font-size:64px;font-weight:800;letter-spacing:-.05em;line-height:1;margin:6px 0 2px}
+.buy .bonus{margin-top:16px;background:#fff4ee;border:1px dashed #f0b293;border-radius:14px;padding:12px 14px;font-size:14px}
+.buy .bonus b{color:var(--accent)}
+.buy .cta{width:100%;min-width:0;margin-top:18px}
+.ribbon{position:absolute;top:-13px;right:22px;background:var(--accent);color:#fff;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:8px}
+
 .faq{max-width:760px;margin:0 auto}
 details{border-bottom:1px solid var(--line);padding:18px 0}
 summary{font-weight:700;font-size:18px;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
-summary:after{content:"+";float:right;color:var(--mute)}
-details[open] summary:after{content:"–"}
+summary:after{content:"+";float:right;color:var(--mute);transition:transform .25s}
+details[open] summary:after{transform:rotate(45deg)}
 details p{color:var(--mute);margin-top:10px}
+.end{text-align:center;padding-top:100px}
 footer{text-align:center;color:var(--mute);font-size:13px;padding:70px 20px 50px}
-.end{text-align:center;padding-top:50px}
-@media(max-width:760px){.inside,.steps{grid-template-columns:1fr}.reels{grid-template-columns:1fr 1fr}.reels figure:nth-child(3){display:none}.stats .grid{grid-template-columns:1fr 1fr}.stats .grid div:nth-child(2){border-right:0}.stats .grid div:nth-child(-n+2){border-bottom:1px solid var(--line)}.card{width:170px}}
+
+@media(min-width:981px){h1 span{white-space:nowrap}}
+@media(max-width:980px){.styles{grid-template-columns:repeat(4,1fr)}.card:nth-child(even){margin-top:0}.inside{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.am-top .tabs,.am-top .date{display:none}.bar{font-size:13px}.styles{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.styles::-webkit-scrollbar{display:none}.card{flex:0 0 46%;scroll-snap-align:start}.inside,.price-wrap,.profit{grid-template-columns:1fr}.reels{grid-template-columns:1fr 1fr}.reels figure:nth-child(3){display:none}.cta{min-width:0;width:100%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card,.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+
+<div class="bar">🎁 <span>Launch bonus: the next 3 buyers get <b>1 week of Claude Pro free</b></span><span class="slots" title="1 taken, 2 left"><i class="taken"></i><i></i><i></i></span><span>1 taken · 2 left</span></div>
+
 <header><img src="v/avatar.png" alt="">Prompt Lord</header>
 
 <div class="wrap hero">
-  <span class="pill">For e-com brands and ad creators</span>
-  <h1>Paste our prompts into Claude. Get the same AI ads you see on <em>@thepromptlord.ai</em></h1>
-  <p class="sub">Claymation, animated and realistic ads for your own products. No film crew. No animator. No agency.</p>
-  <a class="cta buy-link" href="https://buy.stripe.com/4gM8wQchr8DAaI9a6N7kc0k">Get the pack · $29</a>
-  <p class="fine">One-time payment · Instant download · Works with Claude</p>
-  <div class="chips"><span class="chip">20 prompts</span><span class="chip">7 ad styles</span><span class="chip hot">Claymation included</span></div>
+  <div class="eyebrow"><span class="faces"><img src="v/clay1.jpg" alt=""><img src="v/cat1.jpg" alt=""><img src="v/product.jpg" alt=""><img src="v/real.jpg" alt=""></span>For e-com brands and creators</div>
+  <h1><span class="l1">Paste our prompts into Claude.</span><span class="l2">Get the same AI ads you see on <em>@thepromptlord.ai</em></span></h1>
+  <p class="sub"><span>Claymation, animated, UGC and product ads for your own products.</span><span>No film crew. No animator. No agency.</span></p>
+  <a class="cta" href="#styles">See what you can make <span class="arr">↓</span></a>
+  <p class="fine">Every clip below was made with AI prompts.</p>
 </div>
 
-<div class="strip">
-  <div class="card"><span class="tag">Claymation</span><video src="v/clay1.mp4" poster="v/clay1.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
-  <div class="card"><span class="tag">Animated</span><video src="v/cat1.mp4" poster="v/cat1.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
-  <div class="card"><span class="tag">Claymation</span><video src="v/clay2.mp4" poster="v/clay2.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
-  <div class="card"><span class="tag">Animated</span><video src="v/cat2.mp4" poster="v/cat2.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
-  <div class="card"><span class="tag">Claymation</span><video src="v/clay3.mp4" poster="v/clay3.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
-  <div class="card"><span class="tag">Animated</span><video src="v/cat3.mp4" poster="v/cat3.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
+<div class="styles" id="styles">
+  <div class="card"><video src="v/clay1.mp4" poster="v/clay1.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="tag">Claymation</span></div>
+  <div class="card"><video src="v/cat1.mp4" poster="v/cat1.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="tag">Animated 3D</span></div>
+  <div class="card"><video src="v/ugc.mp4" poster="v/ugc.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="tag">Realistic UGC</span></div>
+  <div class="card"><video src="v/product.mp4" poster="v/product.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="tag">Product shot</span></div>
+  <div class="card"><video src="v/clayB.mp4" poster="v/clayB.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="tag">Clay characters</span></div>
+  <div class="card"><video src="v/real.mp4" poster="v/real.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="tag">Realistic ad</span></div>
+  <div class="card"><video src="v/motion.mp4" poster="v/motion.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="tag">Motion graphics</span></div>
+  <div class="card"><video src="v/presenter.mp4" poster="v/presenter.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="tag">AI presenter</span></div>
 </div>
-<p class="fine" style="text-align:center">Every clip above was made with AI prompts. Not one frame was filmed or drawn.</p>
+<p class="caption">Not one frame was filmed, drawn or animated by hand.</p>
 
 <div class="wrap">
-<section>
+<section class="reveal">
+  <span class="kicker">The difference</span>
   <h2>Same AI. Different prompt.</h2>
-  <p class="lead">Most people type "make a claymation ad for my mug" and get the left one. The pack writes it like a director: lock the clay, the light, one move per shot, and what can never happen.</p>
+  <p class="lead">Most people type one line and get the left one. Our prompts direct the AI like a film director: lock the look, the light, one move per shot, and what can never happen.</p>
   <div class="vs">
-    <figure><video src="v/avg.mp4" poster="v/avg.jpg" autoplay muted loop playsinline></video><figcaption><b>Average prompt</b>One line, no direction</figcaption></figure>
-    <figure class="good"><video src="v/mine.mp4" poster="v/mine.jpg" autoplay muted loop playsinline></video><figcaption><b>Prompt Lord prompt</b>Same model, written like a director</figcaption></figure>
+    <figure class="bad"><video src="v/avg.mp4" poster="v/avg.jpg" autoplay muted loop playsinline></video><figcaption><b>One-line prompt</b>"make a claymation ad for my mug"</figcaption></figure>
+    <span class="badge">vs</span>
+    <figure class="good"><video src="v/mine.mp4" poster="v/mine.jpg" autoplay muted loop playsinline></video><figcaption><b>Prompt Lord prompt</b>Same AI, directed shot by shot</figcaption></figure>
   </div>
 </section>
 
-<section>
+<section class="reveal">
+  <span class="kicker">Real numbers</span>
   <h2>Claymation ads that actually sell</h2>
-  <p class="lead">Results from one of our real claymation ads in Meta Ads Manager.</p>
-  <div class="stats">
-    <div class="top"><span><b>Claymation ad</b> · Meta Ads Manager</span><span><span class="dot"></span>Active</span></div>
-    <div class="grid">
-      <div><small>Amount spent</small><strong>$2,055.89</strong></div>
-      <div><small>Purchase ROAS</small><strong>2.82</strong></div>
-      <div><small>Cost per purchase</small><strong>$33.16</strong></div>
-      <div><small>Hook rate</small><strong>51.47%</strong></div>
+  <p class="lead">One of our real claymation ads, straight from Meta Ads Manager.</p>
+  <div class="am">
+    <div class="am-top"><span class="logo">f</span><b>Ads Manager</b><span class="tabs"><span>Campaigns</span><span>Ad sets</span><span class="on">Ads</span></span><span class="date">Lifetime</span></div>
+    <div class="am-scroll">
+    <table>
+      <thead><tr>
+        <th>Ad name<span class="sort">▲▼</span></th>
+        <th>Delivery<span class="sort">▲▼</span></th>
+        <th>Amount spent<span class="sort">▲▼</span></th>
+        <th class="sorted">Purchase ROAS<span class="sort">▼</span></th>
+        <th>Cost per purchase<span class="sort">▲▼</span></th>
+        <th>Link clicks<span class="sort">▲▼</span></th>
+        <th>CPC (link)<span class="sort">▲▼</span></th>
+        <th>CPM<span class="sort">▲▼</span></th>
+      </tr></thead>
+      <tbody><tr>
+        <td><span class="adname"><span class="toggle"></span><img class="thumb" src="v/mine.jpg" alt="">Claymation ad</span></td>
+        <td><span class="live"><i></i>Active</span></td>
+        <td>$2,055.89<small>Total spent</small></td>
+        <td class="hl">2.82<small>Website purchases</small></td>
+        <td>$33.16<small>Per purchase</small></td>
+        <td>897</td>
+        <td>$1.68</td>
+        <td>$108.91</td>
+      </tr></tbody>
+    </table>
     </div>
   </div>
-  <p class="fine" style="text-align:center">Past results don't guarantee yours. Your product, offer and targeting matter.</p>
+  <div class="profit">
+    <div><small>Ad spend</small><strong>$2,055</strong></div>
+    <div><small>Revenue at 2.82 ROAS</small><strong>≈ $5,797</strong></div>
+    <div class="win"><small>Back after ad spend</small><strong>≈ +$3,742</strong></div>
+  </div>
+  <p class="caption">Revenue = spend × ROAS. Your results depend on your product, offer and margins.</p>
 </section>
 
-<section>
-  <h2>Watch the breakdowns</h2>
+<section class="reveal">
+  <span class="kicker">Breakdowns</span>
+  <h2>Watch how they're made</h2>
   <p class="lead">Tap to play with sound.</p>
   <div class="reels">
     <figure><video src="v/PL2-h1-v2.mp4" poster="v/PL2-h1-v2.jpg" controls playsinline preload="none"></video></figure>
@@ -138,68 +239,58 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:70px 20px 50px
   </div>
 </section>
 
-<section>
-  <h2>Everything inside</h2>
-  <p class="lead">20 copy-paste prompts for the whole ad process: find the angle, write the script, generate the shots, edit the ad.</p>
+<section class="reveal">
+  <span class="kicker">The pack</span>
+  <h2>20 prompts. The whole ad, start to finish.</h2>
+  <p class="lead">Find the angle, write the script, generate every shot, edit the ad.</p>
   <div class="inside">
-    <div class="item"><span class="n">4 prompts</span><h3>Find winning angles</h3><p>Customer language, the "replacement" angle, new angles from competitor ads, and a one-page test plan with kill, iterate and scale rules.</p></div>
-    <div class="item"><span class="n">3 prompts</span><h3>Ad scripts</h3><p>3 hooks + 3 bridges + one body, story ads with a real conflict, and natural translation for other markets.</p></div>
-    <div class="item"><span class="n">3 prompts</span><h3>Claymation ads</h3><p>Character sheets, shot lists and a lock block so the clay, the fingerprints and the light stay the same in every shot.</p></div>
-    <div class="item"><span class="n">2 prompts</span><h3>Animated storybook ads</h3><p>Original family-film style characters and problem to solution ads, scene by scene.</p></div>
-    <div class="item"><span class="n">3 prompts</span><h3>Realistic AI UGC</h3><p>Phone-filmed looking scenes, one consistent person across every shot, and product demo storyboards.</p></div>
-    <div class="item"><span class="n">3 prompts</span><h3>Motion graphics</h3><p>Kinetic text hooks, animated proof dashboards and end cards, built with code Claude writes for you.</p></div>
-    <div class="item"><span class="n">2 prompts</span><h3>Edit with Claude</h3><p>Cut silences, add word-by-word captions, and copy an edit style onto your own footage.</p></div>
-    <div class="item"><span class="n">Start here</span><h3>One-page guide</h3><p>Which prompt to run first, how to fill in the brackets, and how to move from Claude to your video tool.</p></div>
+    <div class="item"><span class="n">3 prompts</span><h3>Claymation ads</h3><p>Character sheets, shot lists and a lock block so the clay, fingerprints and light match in every shot.</p></div>
+    <div class="item"><span class="n">2 prompts</span><h3>Animated ads</h3><p>Original family-film style characters and problem → solution stories, scene by scene.</p></div>
+    <div class="item"><span class="n">3 prompts</span><h3>Realistic UGC</h3><p>Phone-filmed looking scenes, one consistent person across shots, product demo storyboards.</p></div>
+    <div class="item"><span class="n">3 prompts</span><h3>Motion graphics</h3><p>Kinetic text hooks, animated proof dashboards and end cards, built with code Claude writes.</p></div>
+    <div class="item"><span class="n">4 prompts</span><h3>Winning angles</h3><p>Customer language, the "replacement" angle, gaps in competitor ads and a one-page test plan.</p></div>
+    <div class="item"><span class="n">3 prompts</span><h3>Scripts</h3><p>3 hooks + 3 bridges + one body, story ads with real conflict, and natural translation.</p></div>
+    <div class="item"><span class="n">2 prompts</span><h3>Edit with Claude</h3><p>Cut silences, add word-by-word captions and copy an edit style onto your footage.</p></div>
+    <div class="item"><span class="n">Start here</span><h3>One-page guide</h3><p>Which prompt to run first, how to fill the brackets, and how to move into your video tool.</p></div>
   </div>
 </section>
 
-<section>
-  <h2>How it works</h2>
-  <p class="lead">If you can write a message, you can do this.</p>
-  <div class="steps">
-    <div class="step"><h3>Pay once</h3><p>Get the pack instantly by email.</p></div>
-    <div class="step"><h3>Paste into Claude</h3><p>Fill in your product and audience in the brackets.</p></div>
-    <div class="step"><h3>Generate the ad</h3><p>Paste the shot prompts into your video tool, like Seedance, Kling or Veo.</p></div>
+<section class="reveal" id="buy">
+  <span class="kicker">Get access</span>
+  <h2>Skip the studio.</h2>
+  <p class="lead">Everything you just saw, in one pack.</p>
+  <div class="price-wrap">
+    <div class="old"><h3>Making it the old way</h3><ul><li>Book a studio or a film crew</li><li>Hire an animator for claymation</li><li>Wait weeks for one ad</li><li>Pay again for every new variation</li></ul></div>
+    <div class="buy"><span class="ribbon">Launch price</span><h3>The AI Ad Prompt Pack</h3><div class="price">$29</div><p class="fine" style="margin-top:4px">One-time payment · Instant access</p>
+      <ul style="margin-top:14px"><li>20 copy-paste prompts for Claude</li><li>Claymation, animated, UGC, motion graphics</li><li>Angles, scripts and a test plan</li><li>One-page start guide</li></ul>
+      <div class="bonus">🎁 <b>Bonus for the next 3 buyers:</b> 1 week of Claude Pro free. <b>2 left.</b></div>
+      <a class="cta buy-link" href="https://buy.stripe.com/4gM8wQchr8DAaI9a6N7kc0k">Get the pack <span class="arr">→</span></a>
+      <p class="fine" style="text-align:center">Secure checkout with Stripe</p>
+    </div>
   </div>
 </section>
 
-<section id="buy">
-  <div class="buy">
-    <div class="pill">The AI Ad Prompt Pack</div>
-    <div class="price" style="margin-top:14px">$29</div>
-    <p class="fine" style="margin-top:0">One payment · Yours forever</p>
-    <ul>
-      <li>20 copy-paste prompts for Claude</li>
-      <li>Claymation, animated, UGC and motion graphics</li>
-      <li>Angle research, scripts and test plan</li>
-      <li>One-page start guide</li>
-    </ul>
-    <a class="cta buy-link" href="https://buy.stripe.com/4gM8wQchr8DAaI9a6N7kc0k" style="width:100%">Get the pack · $29</a>
-    <p class="fine">Pay with card. Instant download after payment.</p>
-  </div>
-</section>
-
-<section>
+<section class="reveal">
   <h2>Questions</h2>
   <div class="faq">
     <details><summary>What do I need?</summary><p>Claude (the Pro plan works best) and any AI video or image tool, for example Seedance, Kling, Veo or Midjourney. Nothing else.</p></details>
     <details><summary>I've never made an ad. Can I still do this?</summary><p>Yes. Every prompt has brackets for your product and audience. Fill them in, paste, and Claude does the rest.</p></details>
-    <details><summary>Will my ads look like AI slop?</summary><p>They do when the AI guesses. The prompts lock the character, the light and the motion shot by shot, and list what can never happen. That is the difference you see above.</p></details>
+    <details><summary>Will my ads look like AI slop?</summary><p>They do when the AI guesses. The prompts lock the character, the light and the motion shot by shot, and list what can never happen. That's the difference you saw above.</p></details>
+    <details><summary>How do I get the Claude Pro bonus?</summary><p>If you're one of the next 3 buyers, we send you a Claude Pro guest pass for one free week after your purchase.</p></details>
     <details><summary>Is it a subscription?</summary><p>No. You pay $29 once and keep it.</p></details>
-    <details><summary>Are results guaranteed?</summary><p>No. The stats above are from one real ad. Your results depend on your product, offer and targeting.</p></details>
+    <details><summary>Are results guaranteed?</summary><p>No. The numbers above are from one real ad. Your results depend on your product, offer and targeting.</p></details>
     <details><summary>Questions before buying?</summary><p>DM us on Instagram: <a href="https://www.instagram.com/thepromptlord.ai/">@thepromptlord.ai</a></p></details>
   </div>
 </section>
 
-<div class="end"><h2>Stop paying for film crews.</h2><a class="cta buy-link" href="https://buy.stripe.com/4gM8wQchr8DAaI9a6N7kc0k">Get the pack · $29</a><p class="fine">One-time payment · Instant download</p></div>
+<div class="end reveal"><h2>Your next ad is one prompt away.</h2><a class="cta buy-link" href="https://buy.stripe.com/4gM8wQchr8DAaI9a6N7kc0k">Get the pack · $29 <span class="arr">→</span></a><p class="fine">🎁 2 of 3 Claude Pro bonuses left</p></div>
 </div>
 
 <footer>© 2026 Prompt Lord · <a href="https://www.instagram.com/thepromptlord.ai/">@thepromptlord.ai</a><br>Claude is a product of Anthropic. Prompt Lord is not affiliated with Anthropic.</footer>
 
 <script>
-// Set this to the checkout link (Gumroad / Lemon Squeezy / Stripe Payment Link).
-const CHECKOUT_URL = "https://buy.stripe.com/4gM8wQchr8DAaI9a6N7kc0k";
-if (CHECKOUT_URL) document.querySelectorAll('.buy-link').forEach(a => a.href = CHECKOUT_URL);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
 </body>
 </html>
