@@ -40,7 +40,8 @@ h1 span{display:block}
 h1 .l1{font-size:clamp(34px,5.6vw,68px)}
 h1 .l2{font-size:clamp(24px,3.3vw,42px);color:#2a2a2e;margin-top:8px}
 h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--mute);font-size:clamp(17px,2vw,20px);max-width:600px;margin:0 auto}
+.sub{color:var(--mute);font-size:clamp(17px,1.7vw,20px);max-width:760px;margin:0 auto}
+@media(min-width:981px){.sub .one{white-space:nowrap}}
 .sub span{display:block}
 .cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;margin-top:30px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:18px 34px;min-width:300px;border-radius:14px;box-shadow:0 12px 30px rgba(14,14,16,.22);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
 .cta:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(14,14,16,.28)}
@@ -53,6 +54,8 @@ h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--acc
 .styles{display:grid;grid-template-columns:repeat(8,1fr);gap:12px;margin:46px auto 0;max-width:1400px;padding:0 20px}
 .card{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#111;opacity:0;transform:translateY(24px);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
 .card:nth-child(even){margin-top:34px}
+.card{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.styles .card.shown:hover{transform:translateY(-10px) scale(1.03);box-shadow:0 26px 50px rgba(0,0,0,.22);z-index:2}
 .card video{width:100%;height:100%;object-fit:cover;display:block}
 .card .tag{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px}
 @keyframes rise{to{opacity:1;transform:none}}
@@ -73,37 +76,57 @@ h2{font-size:clamp(30px,4.2vw,48px);letter-spacing:-.04em;line-height:1.05;font-
 .vs .bad video{filter:saturate(.7)}
 .vs figcaption{padding:14px 16px 16px;font-size:14px;color:var(--mute)}
 .vs figcaption b{display:block;color:var(--ink);font-size:16px}
+.vs figure{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.vs figure:hover{transform:translateY(-10px) scale(1.02);box-shadow:0 30px 60px rgba(0,0,0,.14)}
 .vs .good{border:2px solid var(--accent);box-shadow:0 20px 60px rgba(226,98,42,.18)}
 .vs .badge{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.15);z-index:2}
 
 /* ads manager */
-.am{max-width:980px;margin:0 auto;border:1px solid #dadde1;border-radius:10px;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;box-shadow:0 24px 70px rgba(24,119,242,.10);background:#fff}
-.am-top{display:flex;align-items:center;gap:14px;padding:12px 16px;border-bottom:1px solid #dadde1;font-size:13px;color:#1c2b33}
-.am-top .logo{width:22px;height:22px;border-radius:6px;background:var(--fb);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
-.am-top .tabs{display:flex;gap:4px;margin-left:8px}
-.am-top .tabs span{padding:6px 12px;border-radius:6px;color:#606770}
-.am-top .tabs span.on{background:var(--fbsoft);color:var(--fb);font-weight:600}
-.am-top .date{margin-left:auto;border:1px solid #dadde1;border-radius:6px;padding:5px 10px;color:#606770}
-.am-scroll{overflow-x:auto}
-.am table{border-collapse:collapse;width:100%;min-width:900px;font-size:13px}
-.am th{background:#f5f6f7;color:#1c2b33;font-weight:600;text-align:right;padding:10px 12px;border-bottom:1px solid #dadde1;border-right:1px solid #ebedf0;white-space:nowrap}
-.am th:first-child,.am td:first-child{text-align:left}
-.am th .sort{display:inline-block;margin-left:6px;color:#8a8d91;font-size:10px;line-height:1;vertical-align:middle}
-.am th.sorted{color:var(--fb)}
-.am td{padding:14px 12px;text-align:right;border-bottom:1px solid #ebedf0;border-right:1px solid #ebedf0;color:#1c2b33;white-space:nowrap}
-.am td small{display:block;color:#8a8d91;font-size:11px;margin-top:2px}
-.am td.hl{background:#f2f8ff;color:var(--fb);font-weight:700}
-.adname{display:flex;align-items:center;gap:10px}
-.toggle{width:30px;height:17px;border-radius:999px;background:var(--fb);position:relative;flex:none}
-.toggle:after{content:"";position:absolute;right:2px;top:2px;width:13px;height:13px;border-radius:50%;background:#fff}
-.thumb{width:30px;height:40px;border-radius:4px;object-fit:cover}
-.live{display:inline-flex;align-items:center;gap:6px;color:#1c2b33}
-.live i{width:8px;height:8px;border-radius:50%;background:var(--green);animation:blink 1.4s ease-in-out infinite}
+.am{max-width:1060px;margin:0 auto;border:1px solid #cbd2d9;border-radius:12px;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;box-shadow:0 30px 80px rgba(8,102,255,.12),0 2px 6px rgba(0,0,0,.05);background:#fff;color:#1c2b33}
+.am-shell{display:flex}
+.am-rail{width:52px;flex:none;background:#fff;border-right:1px solid #e4e6eb;display:flex;flex-direction:column;align-items:center;gap:16px;padding:14px 0}
+.am-rail .mlogo{color:#0866ff;font-weight:800;font-size:24px;line-height:1}
+.am-rail i{width:22px;height:22px;border-radius:6px;background:#e4e6eb}
+.am-rail i.on{background:#0866ff}
+.am-main{flex:1;min-width:0;background:#f0f2f5}
+.am-head{display:flex;align-items:center;gap:14px;padding:12px 16px;background:#fff;border-bottom:1px solid #e4e6eb;font-size:15px}
+.am-head .acct{color:#465a69;font-size:13px;background:#f0f2f5;border-radius:6px;padding:5px 10px}
+.am-head .date{margin-left:auto;font-size:13px;border:1px solid #cbd2d9;border-radius:6px;padding:6px 10px;background:#fff}
+.am-tools{display:flex;gap:8px;align-items:center;padding:10px 16px;background:#fff;border-bottom:1px solid #e4e6eb;font-size:13px}
+.am-tools .create{background:#42b72a;color:#fff;font-weight:600;border-radius:6px;padding:7px 12px}
+.am-tools .tb{border:1px solid #cbd2d9;border-radius:6px;padding:6px 10px;color:#1c2b33;background:#fff}
+.am-tools .right{margin-left:auto}
+.am-scroll{overflow-x:auto;background:#fff}
+.am table{border-collapse:collapse;width:100%;min-width:1100px;font-size:13px}
+.am th{background:#fff;color:#1c2b33;font-weight:600;text-align:right;padding:10px 12px;border-bottom:1px solid #cbd2d9;border-right:1px solid #e4e6eb;vertical-align:bottom;white-space:normal;max-width:120px;line-height:1.25}
+.am th.l,.am td.l{text-align:left}
+.am th .sort{display:inline-block;margin-left:5px;color:#8a8d91;font-size:11px}
+.am th.sorted{color:#0866ff}.am th.sorted .sort{color:#0866ff}
+.am td{padding:12px;text-align:right;border-bottom:1px solid #e4e6eb;border-right:1px solid #e4e6eb;white-space:nowrap;vertical-align:top}
+.am td small{display:block;color:#65676b;font-size:11px;margin-top:2px}
+.am td.hl{background:#ebf3ff;color:#0866ff;font-weight:700}
+.am .cb{width:36px;text-align:center}
+.am .box{display:inline-block;width:14px;height:14px;border:1px solid #8a8d91;border-radius:3px}
+.am tr.row:hover td{background:#f5f8ff}
+.am tr.row:hover td.hl{background:#dfeaff}
+.am tr.sum td{background:#f7f8fa;color:#1c2b33}
+.adname{display:flex;align-items:flex-start;gap:10px}
+.adname .an{display:block;color:#0866ff;font-weight:600}
+.adname .links{display:block;color:#65676b;font-size:11px;margin-top:3px;opacity:0;transition:opacity .2s}
+.am tr.row:hover .links{opacity:1}
+.toggle{display:inline-block;width:32px;height:18px;border-radius:999px;background:#0866ff;position:relative}
+.toggle:after{content:"";position:absolute;right:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff}
+.thumb{width:34px;height:34px;border-radius:4px;object-fit:cover}
+.live{display:inline-flex;align-items:center;gap:6px}
+.live i{width:8px;height:8px;border-radius:50%;background:#31a24c;animation:blink 1.4s ease-in-out infinite}
 @keyframes blink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(49,162,76,.6)}50%{opacity:.35;box-shadow:0 0 0 6px rgba(49,162,76,0)}}
 .profit{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:980px;margin:18px auto 0}
 .profit div{border:1px solid var(--line);border-radius:16px;padding:18px 20px}
 .profit small{color:var(--mute);font-size:13px;display:block}
 .profit strong{font-size:clamp(24px,3vw,34px);letter-spacing:-.03em}
+.profit div,.reels figure,.old,.buy{transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.profit div:hover,.reels figure:hover,.old:hover,.buy:hover{transform:translateY(-6px);box-shadow:0 22px 50px rgba(0,0,0,.10)}
+.am{transition:transform .4s cubic-bezier(.2,.8,.2,1)}.am:hover{transform:translateY(-4px)}
 .profit .win{background:#effaf1;border-color:#c9ecd0}
 .profit .win strong{color:#1e8a3a}
 
@@ -126,7 +149,7 @@ h2{font-size:clamp(30px,4.2vw,48px);letter-spacing:-.04em;line-height:1.05;font-
 .old{background:var(--soft)}
 .old h3,.buy h3{font-size:20px;letter-spacing:-.02em;margin-bottom:14px}
 .old li,.buy li{list-style:none;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
-.old li:before{content:"✕";color:#b0b0b5;font-weight:800;margin-right:10px}
+.old li{display:flex;justify-content:space-between;gap:12px}.old li span:before{content:"✕";color:#b0b0b5;font-weight:800;margin-right:10px}.old li b{color:#3a3a3f;white-space:nowrap}.oldprice{font-size:64px;font-weight:800;letter-spacing:-.05em;line-height:1;color:#9a9aa0;text-decoration:line-through;text-decoration-thickness:4px;text-decoration-color:rgba(226,98,42,.7)}.src{font-size:12px;color:#9a9aa0;margin-top:14px}.src a{color:#9a9aa0}
 .buy{border:2px solid var(--ink);position:relative;box-shadow:0 30px 80px rgba(0,0,0,.10)}
 .buy li:before{content:"✓";color:var(--accent);font-weight:800;margin-right:10px}
 .buy .price{font-size:64px;font-weight:800;letter-spacing:-.05em;line-height:1;margin:6px 0 2px}
@@ -147,22 +170,20 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:70px 20px 50px
 
 @media(min-width:981px){h1 span{white-space:nowrap}}
 @media(max-width:980px){.styles{grid-template-columns:repeat(4,1fr)}.card:nth-child(even){margin-top:0}.inside{grid-template-columns:1fr 1fr}}
-@media(max-width:700px){.am-top .tabs,.am-top .date{display:none}.bar{font-size:13px}.styles{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.styles::-webkit-scrollbar{display:none}.card{flex:0 0 46%;scroll-snap-align:start}.inside,.price-wrap,.profit{grid-template-columns:1fr}.reels{grid-template-columns:1fr 1fr}.reels figure:nth-child(3){display:none}.cta{min-width:0;width:100%}}
+@media(max-width:700px){.am-rail,.am-tools .tb,.am-head .acct{display:none}.bar{font-size:13px}.styles{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.styles::-webkit-scrollbar{display:none}.card{flex:0 0 46%;scroll-snap-align:start}.inside,.price-wrap,.profit{grid-template-columns:1fr}.reels{grid-template-columns:1fr 1fr}.reels figure:nth-child(3){display:none}.cta{min-width:0;width:100%}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card,.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
-<div class="bar">🎁 <span>Launch bonus: the next 3 buyers get <b>1 week of Claude Pro free</b></span><span class="slots" title="1 taken, 2 left"><i class="taken"></i><i></i><i></i></span><span>1 taken · 2 left</span></div>
+<div class="bar">🎁 <span>Launch bonus: the next 3 buyers get <b>1 week of Claude Pro free</b></span><span class="slots" title="2 claimed, 1 left"><i class="taken"></i><i class="taken"></i><i></i></span><span>2 claimed · <b>only 1 left</b></span></div>
 
 <header><img src="v/avatar.png" alt="">Prompt Lord</header>
 
 <div class="wrap hero">
   <div class="eyebrow"><span class="faces"><img src="v/clay1.jpg" alt=""><img src="v/cat1.jpg" alt=""><img src="v/product.jpg" alt=""><img src="v/real.jpg" alt=""></span>For e-com brands and creators</div>
   <h1><span class="l1">Paste our prompts into Claude.</span><span class="l2">Get the same AI ads you see on <em>@thepromptlord.ai</em></span></h1>
-  <p class="sub"><span>Claymation, animated, UGC and product ads for your own products.</span><span>No film crew. No animator. No agency.</span></p>
-  <a class="cta" href="#styles">See what you can make <span class="arr">↓</span></a>
-  <p class="fine">Every clip below was made with AI prompts.</p>
+  <p class="sub"><span class="one">Claymation, animated, UGC and product ads for your own products.</span><span>No film crew. No editor. No agency. Just copy, paste, done.</span></p>
 </div>
 
 <div class="styles" id="styles">
@@ -175,7 +196,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:70px 20px 50px
   <div class="card"><video src="v/motion.mp4" poster="v/motion.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="tag">Motion graphics</span></div>
   <div class="card"><video src="v/presenter.mp4" poster="v/presenter.jpg" autoplay muted loop playsinline preload="metadata"></video><span class="tag">AI presenter</span></div>
 </div>
-<p class="caption">Not one frame was filmed, drawn or animated by hand.</p>
+<p class="caption" style="margin-top:56px">Not one frame was filmed, drawn or animated by hand.</p>
 
 <div class="wrap">
 <section class="reveal">
@@ -194,36 +215,60 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:70px 20px 50px
   <h2>Claymation ads that actually sell</h2>
   <p class="lead">One of our real claymation ads, straight from Meta Ads Manager.</p>
   <div class="am">
-    <div class="am-top"><span class="logo">f</span><b>Ads Manager</b><span class="tabs"><span>Campaigns</span><span>Ad sets</span><span class="on">Ads</span></span><span class="date">Lifetime</span></div>
-    <div class="am-scroll">
-    <table>
-      <thead><tr>
-        <th>Ad name<span class="sort">▲▼</span></th>
-        <th>Delivery<span class="sort">▲▼</span></th>
-        <th>Amount spent<span class="sort">▲▼</span></th>
-        <th class="sorted">Purchase ROAS<span class="sort">▼</span></th>
-        <th>Cost per purchase<span class="sort">▲▼</span></th>
-        <th>Link clicks<span class="sort">▲▼</span></th>
-        <th>CPC (link)<span class="sort">▲▼</span></th>
-        <th>CPM<span class="sort">▲▼</span></th>
-      </tr></thead>
-      <tbody><tr>
-        <td><span class="adname"><span class="toggle"></span><img class="thumb" src="v/mine.jpg" alt="">Claymation ad</span></td>
-        <td><span class="live"><i></i>Active</span></td>
-        <td>$2,055.89<small>Total spent</small></td>
-        <td class="hl">2.82<small>Website purchases</small></td>
-        <td>$33.16<small>Per purchase</small></td>
-        <td>897</td>
-        <td>$1.68</td>
-        <td>$108.91</td>
-      </tr></tbody>
-    </table>
+    <div class="am-shell">
+      <div class="am-rail"><span class="mlogo">∞</span><i></i><i class="on"></i><i></i><i></i><i></i></div>
+      <div class="am-main">
+        <div class="am-head"><b>Ads</b><span class="acct">Ad account ▾</span><span class="date">📅 Last 7 days ▾</span></div>
+        <div class="am-tools"><span class="create">+ Create</span><span class="tb">⧉ Duplicate</span><span class="tb">✎ Edit ▾</span><span class="tb">⚗ A/B test</span><span class="tb right">Columns: Performance ▾</span></div>
+        <div class="am-scroll">
+        <table>
+          <thead><tr>
+            <th class="cb"><span class="box"></span></th>
+            <th class="l">Off / On</th>
+            <th class="l">Ad<span class="sort">⇅</span></th>
+            <th class="l">Delivery<span class="sort">⇅</span></th>
+            <th>Results<span class="sort">⇅</span></th>
+            <th>Cost per result<span class="sort">⇅</span></th>
+            <th>Amount spent<span class="sort">⇅</span></th>
+            <th class="sorted">Purchase ROAS<span class="sort">↓</span></th>
+            <th>Link clicks<span class="sort">⇅</span></th>
+            <th>CPC (cost per link click)<span class="sort">⇅</span></th>
+            <th>CPM (cost per 1,000 impressions)<span class="sort">⇅</span></th>
+          </tr></thead>
+          <tbody>
+          <tr class="row">
+            <td class="cb"><span class="box"></span></td>
+            <td class="l"><span class="toggle"></span></td>
+            <td class="l"><span class="adname"><img class="thumb" src="v/mine.jpg" alt=""><span><span class="an">Claymation | Mug | Hook 1</span><span class="links">View charts · Edit · Duplicate</span></span></span></td>
+            <td class="l"><span class="live"><i></i>Active</span></td>
+            <td>62<small>Website purchases</small></td>
+            <td>$33.16<small>Per purchase</small></td>
+            <td>$2,055.89</td>
+            <td class="hl">2.82</td>
+            <td>897</td>
+            <td>$1.68<small>Per action</small></td>
+            <td>$108.91</td>
+          </tr>
+          <tr class="sum">
+            <td class="cb"></td><td class="l" colspan="3"><b>Results from 1 ad</b><small>Excludes deleted items</small></td>
+            <td>62<small>Website purchases</small></td>
+            <td>$33.16<small>Per purchase</small></td>
+            <td>$2,055.89<small>Total spent</small></td>
+            <td>2.82<small>Average</small></td>
+            <td>897<small>Total</small></td>
+            <td>$1.68<small>Per action</small></td>
+            <td>$108.91<small>Per 1,000 impressions</small></td>
+          </tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
     </div>
   </div>
   <div class="profit">
     <div><small>Ad spend</small><strong>$2,055</strong></div>
     <div><small>Revenue at 2.82 ROAS</small><strong>≈ $5,797</strong></div>
-    <div class="win"><small>Back after ad spend</small><strong>≈ +$3,742</strong></div>
+    <div class="win"><small>Profit after ad spend</small><strong>≈ +$3,742</strong></div>
   </div>
   <p class="caption">Revenue = spend × ROAS. Your results depend on your product, offer and margins.</p>
 </section>
@@ -257,13 +302,23 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:70px 20px 50px
 
 <section class="reveal" id="buy">
   <span class="kicker">Get access</span>
-  <h2>Skip the studio.</h2>
-  <p class="lead">Everything you just saw, in one pack.</p>
+  <h2>Skip the studio. Keep the money.</h2>
+  <p class="lead">No editor, no scriptwriter, no strategist, no film crew, no animator. Copy the prompt, paste it into Claude, get a winning script and every shot of the ad.</p>
   <div class="price-wrap">
-    <div class="old"><h3>Making it the old way</h3><ul><li>Book a studio or a film crew</li><li>Hire an animator for claymation</li><li>Wait weeks for one ad</li><li>Pay again for every new variation</li></ul></div>
+    <div class="old"><h3>Making it the old way</h3><div class="oldprice">$5,900+</div><p class="fine" style="margin-top:4px">for one round of ads, before you even test them</p>
+      <ul style="margin-top:14px">
+        <li><span>Film crew for one shoot day</span><b>from $2,500</b></li>
+        <li><span>Animated or claymation ad (60 s)</span><b>avg. $3,210</b></li>
+        <li><span>UGC creator, per video</span><b>~$200</b></li>
+        <li><span>Video editor</span><b>$15–35/hr</b></li>
+        <li><span>Scriptwriter + creative strategist</span><b>extra</b></li>
+        <li><span>Wait weeks. Pay again for every new version.</span><b>again</b></li>
+      </ul>
+      <p class="src">Typical market rates: <a href="https://clutch.co/agencies/video-production/pricing">Clutch</a>, <a href="https://advids.co/pricing/how-much-commercial-animation-video-creation-cost">Advids 2025</a>, <a href="https://billo.app/blog/ugc-rates/">Billo</a>, <a href="https://www.upwork.com/hire/video-editors/cost/">Upwork</a>. Claymation studios often charge more.</p>
+    </div>
     <div class="buy"><span class="ribbon">Launch price</span><h3>The AI Ad Prompt Pack</h3><div class="price">$29</div><p class="fine" style="margin-top:4px">One-time payment · Instant access</p>
-      <ul style="margin-top:14px"><li>20 copy-paste prompts for Claude</li><li>Claymation, animated, UGC, motion graphics</li><li>Angles, scripts and a test plan</li><li>One-page start guide</li></ul>
-      <div class="bonus">🎁 <b>Bonus for the next 3 buyers:</b> 1 week of Claude Pro free. <b>2 left.</b></div>
+      <ul style="margin-top:14px"><li>Winning angles and scripts, written for you</li><li>Claymation, animated, UGC and motion graphics</li><li>Every shot prompt, ready to paste</li><li>New versions in minutes, not weeks</li><li>One-page start guide</li></ul>
+      <div class="bonus">🎁 <b>Launch bonus:</b> 1 week of Claude Pro free. <b>2 claimed, only 1 left.</b></div>
       <a class="cta buy-link" href="https://buy.stripe.com/4gM8wQchr8DAaI9a6N7kc0k">Get the pack <span class="arr">→</span></a>
       <p class="fine" style="text-align:center">Secure checkout with Stripe</p>
     </div>
@@ -276,14 +331,14 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:70px 20px 50px
     <details><summary>What do I need?</summary><p>Claude (the Pro plan works best) and any AI video or image tool, for example Seedance, Kling, Veo or Midjourney. Nothing else.</p></details>
     <details><summary>I've never made an ad. Can I still do this?</summary><p>Yes. Every prompt has brackets for your product and audience. Fill them in, paste, and Claude does the rest.</p></details>
     <details><summary>Will my ads look like AI slop?</summary><p>They do when the AI guesses. The prompts lock the character, the light and the motion shot by shot, and list what can never happen. That's the difference you saw above.</p></details>
-    <details><summary>How do I get the Claude Pro bonus?</summary><p>If you're one of the next 3 buyers, we send you a Claude Pro guest pass for one free week after your purchase.</p></details>
+    <details><summary>How do I get the Claude Pro bonus?</summary><p>If you're one of the first 3 buyers, we send you a Claude Pro guest pass for one free week after your purchase.</p></details>
     <details><summary>Is it a subscription?</summary><p>No. You pay $29 once and keep it.</p></details>
     <details><summary>Are results guaranteed?</summary><p>No. The numbers above are from one real ad. Your results depend on your product, offer and targeting.</p></details>
     <details><summary>Questions before buying?</summary><p>DM us on Instagram: <a href="https://www.instagram.com/thepromptlord.ai/">@thepromptlord.ai</a></p></details>
   </div>
 </section>
 
-<div class="end reveal"><h2>Your next ad is one prompt away.</h2><a class="cta buy-link" href="https://buy.stripe.com/4gM8wQchr8DAaI9a6N7kc0k">Get the pack · $29 <span class="arr">→</span></a><p class="fine">🎁 2 of 3 Claude Pro bonuses left</p></div>
+<div class="end reveal"><h2>Your next ad is one prompt away.</h2><a class="cta buy-link" href="https://buy.stripe.com/4gM8wQchr8DAaI9a6N7kc0k">Get the pack · $29 <span class="arr">→</span></a><p class="fine">🎁 Only 1 Claude Pro bonus left</p></div>
 </div>
 
 <footer>© 2026 Prompt Lord · <a href="https://www.instagram.com/thepromptlord.ai/">@thepromptlord.ai</a><br>Claude is a product of Anthropic. Prompt Lord is not affiliated with Anthropic.</footer>
@@ -291,6 +346,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:70px 20px 50px
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+document.querySelectorAll('.styles .card').forEach(c=>c.addEventListener('animationend',()=>{c.style.opacity=1;c.style.transform='none';c.style.animation='none';requestAnimationFrame(()=>{c.style.transform='';c.classList.add('shown')})}));
 </script>
 </body>
 </html>
